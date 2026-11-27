@@ -2870,5 +2870,612 @@ const conteudoRede = {
     },
 
 
+    /************************************************************************ */
+
+    "icmp": {
+        titulo: "Camada ICMP",
+        conteudo: `
+
+        <p>
+            O <span class="destaque">ICMP</span>(Internet Control Message Protocol
+            ou Protocolo de Mensagens de Controle da Internet) é um protocolo
+            auxiliar fundamental da Camada de Rede(Camada 3 do OSI / Camada
+            de Internet do TCP/IP), encapsulado diretamente dentro de pacotes
+            IP(Protocolo número 1 no IPv4; no IPv6, o ICMPv6 tem papael ainda
+            mais amplo, cobrindo também descoberta de vizinhos e 
+            autoconfiguração) 
+        </p>
+
+        <p>
+           Diferente do TCP ou do UDP, o ICMP não transporta dados de 
+           aplicações do usuário(como páginas web, arquivos ou e-mails).
+           Em vez disso, ele serve para trocar mensagenss de controle,
+           status, erro e diagnóstico entre hosts e roteadores - avisando
+           quando um destino é inalcançável, quando o tempo de vida de
+           um pacote expirou ou respondendo a testes de conectividade.
+        </p>
+
+        <img src="img/icmp.png" class="img-icmp" />
+
+        <h4> Como o ICMP Funciona na Prática? </h4>
+
+        <p>
+            Como o protocolo IP é best-effort e não possui um canal
+            próprio de notificação de falhas, quando um roteador 
+            ou host encontra um problema ao encaminhar um pacote -
+            por exemplo, a rota até a rede de destino não existe ou o 
+            TTL(Hop Limit no IPv6) chegou a zero - ele pode gerar
+            uma mensagem ICMP e enviá-la de volta ao IP de origem
+            do pacote original.
+        </p>
+
+        <p>
+            Cada mensagem ICMP possui campos essenciais logo após
+            o cabeçalho IP:
+        </p>
+
+        <ul>
+            <li>
+                Type(tipo): Define a categoria da mensagem (por exemplo,
+                consulta de eco, destino inalcançável ou tempo excedido).
+            </li>
+            <li>
+                Code(Código): Refina o motivo específico dentro daquele
+                tipo (por exmplo, dentro de "Destino Inalcançável", indica
+                se a rede, o host ou a porta não foi alcançada).
+            </li>
+            <li>
+                Checksum: Verifica a integridade da mensagem ICMP.
+            </li>
+        </ul>
+
+        <h4> Principais Tipos de Mensagens ICMP </h4>
+
+        <p>
+            1. Echo Request e Echo Reply(Teste de Alcance)
+        </p>
+
+        <ul>
+            <li>
+                Echo Request(Tipo 8, Código 0 no IPv4): Pergunta ao 
+                destino "Você está ativo e acessível?", carregando
+                um identificador e um número de sequência.
+            </li>
+            <li>
+                Echo Reply(Tipo, 0, Código 0 no IPv4): Resposta
+                do destino confirmando que recebeu a requisição
+                e devolvendo os dados.
+            </li>
+        </ul>
+
+        <img src="img/ipv62.png" class="img-ipv6" />
+
+        <h4> Recursos Práticos e Transição(Dual-Stack) </h4>
+
+        <ul>
+            <li>
+                <span class="destaque">SLAAC e NDP</span>: Em vez de depender exclusivamente de
+                broadcast e <span class="destaque">NAT</span>, o IPv6 utiliza o <span class="destaque">NDP</span>(Neighbor 
+                Discovery Protocol) e o <span class="destaque">SLAAC</span>(Stateless 
+                Address Autoconfiguration) para que os dispositivos
+                descubram roteadores, configurem endereços auto-
+                maticamente com base no prefixo da rede e evitem
+                conflitos na camada de rede - sem excluir o uso
+                de <span class="destaque">DHCPv6</span> quando o ambiente exige controle
+                centralizado adicioal.
+            </li>
+            <li>
+                <span class="destaque">Sem Broadcast</span>: O IPv6 substitui o broadcast do 
+                IPv4 por endereços multicast mais eficientes,
+                evitando que todos os hosts da rede precisem
+                processar tráfego irrelevante.
+            </li>
+            <li>
+                <span class="destaque">Convivência na Internet</span>: Como a Internet não migrou
+                de um dia para o outro, as redes atuais operam em grande
+                parte em <span class="destaque">Dual-Stack</span>(rodando IPv4 e IPv6 simultaneamente),
+                apoiadas por mecanismos como túneis e tradução quando
+                necessário.
+            </li>
+        </ul> 
+        
+        <h4> IPv4 vs IPv6 em Resumo </h4>
+
+        <table>
+            <tr>
+                <td> <span class="destaque">Característica</span> </td>
+                <td> <span class="destaque">IPv4</span> </td>
+                <td> <span class="destaque">IPv6</span> </td>
+            </tr>
+            <tr>
+                <td> Tamanho </td>
+                <td> 32 bits(~4,29 bilhões de endereços) </td>
+                <td> 128 bits(~340 undecilhões de endereços) </td>
+            </tr>
+            <tr>
+                <td> Notação </td>
+                <td> Decimal pontuado(ex: 192.168.1.1) </td>
+                <td> Hexadecimal com : e abreviação :: </td>
+            </tr>
+            <tr>
+                <td> Cabeçalho fixo </td>
+                <td> 20 bytes(com campos variáveis e checksum de cabaçalho) </td>
+                <td> 40 bytes fixos e simplificados </td>
+            </tr>
+            <tr>
+                <td> Broadcast </td>
+                <td> Sim </td>
+                <td> Não(usa multicast e anycast) </td>
+            </tr>
+            <tr>
+                <td> Uso de NAT </td>
+                <td> Amplamente necessário para contornar escassez </td>
+                <td> Não é necessário para ampliar endereços </td>
+            </tr>
+        </table>
+
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
+    /************************************************************************ */
+
+    "igmp": {
+        titulo: "Camada IGMP",
+        conteudo: `
+
+        <p>
+            O <span class="destaque">IGMP</span>(Internet Management Protocol ou
+            Protocolo de Gerenciamento de Gupos da Internet) é o protocolo da 
+            <span class="destaque">Camada de Rede</span>(Camada 3 do OSI/Camada de Internet do TCP/IP)
+            usados por hosts(computadores, set-top boxes, servidores) e
+            roteadores de rede local pra <span class="destaque">gerenciar a participação em 
+            grupos multicast IPv4</span>.
+        </p>
+
+        <p>
+           Enquanto o <span class="destaque">ICMP</span> envia mensagens de controle, erro e diagnóstico
+           entre host e roteadores, o IGMP resolve um problema específico
+           de entrega em grupo: <span class="destaque">como  um roteador local sabe quais 
+           dispositivos da sub-rede querem receber um fluxo multicast
+           específico</span> - e quando ninguém mais naquela rede quer recebê-lo.
+        </p>
+
+        <img src="img/igmp.png" class="img-igmp" />
+
+        <h4> Por que o <span class="destaque">IGMP</span> é Necessário? (Multcast em IPv4) </h4>
+
+        <p>
+            Na comunicação <span class="destaque">Unicast</span>, uma fonte envia um fluxo individual
+            para cada destino; se 1.000 clientes assistem ao mesmo
+            canal ao vivo, o transmissor enviar 1.000 fluxos separados.
+            No <span class="destaque">Broadcast</span>, todos os host da rede recebem o pacote, mesmo
+            sem interesse, desperdiçando banda e processamento.
+        </p>
+
+        <p>
+            O <span class="destaque">Multicast</span> permite enviar <span class="destaque">um único fluxo</span> de dados para um
+            endereço de grupo IPv4(faixa <span class="destaque">224.0.0.0 a 239.255.255.255</span>,
+            corresponde ao antigo Class D), entregando-o apenas aos
+            membros interessados. O IGMP faz a sinalização entre
+            o <span class="destaque">host</span> e o <span class="destaque">roteador multicast mais próximo</span> naquela rede local.
+        </p>
+
+        <h4> Como o <span class="destaque">IGMP</span> Funciona? </h4>
+
+        <p>
+            O IGMP roda diretamente sobre o IPv4(número de protocolo 2)
+            com mensagens curtas enviadas em endereços multicast locais,
+            o cliclo envolve:
+        </p>
+
+        <ol>
+            <li>
+                <span class="destaque">Entrada no grupo (Membership Report/ Join)</span>: Quando um
+                aplicativo pede um fluxo multcast(por exemplo, um canal
+                de <span class="destaque">IPTV</span>), o host envia um IGMP Membership Report infor-
+                mando que deseja participar daquele endereço de grupo
+                IPv4.
+            </li>
+            <li>
+                <span class="destaque">Consultas periódicas(Membership Query)</span>: O roteador
+                multicast envia periodicamente mensagens de consulta
+                (Query) para verificar se ainda existem hosts ativos
+                na sub-rede interessados nos grupos. Os hosts respondem
+                com Report para manter a inscrição ativa.
+            </li>
+            <li>
+                <span class="destaque">Saída do gupo(Leave Group no IGPMv2/v3)</span>: Quando o 
+                usuário fecha o fluxo ou troca de canal, o host pode
+                enviar uma mensagem de saída(Leave), permitindo que o
+                roteador verifique se há outros interessados e pare
+                de encaminhar o fluxo para aquele segmento caso
+                ninguém mais utilize.
+            </li>
+        </ol>
+
+        <h4> Versões do <span class="destaque">IGMP</span> e Realação com Outros Protocolos </h4>
+
+        <ul>
+            <li>
+                <span class="destaque">IGMPv1, IGMPv2 e IGMPv3</span>: As versões evoluíram ao longo
+                do tempo; o <span class="destaque">IGMPv2</span> introduziu a mensagem explícita de
+                Leave e eleição de querier, enquanto o <span class="destaque">IGMPv3</span>
+                adicionou <span class="destaque">SSM</span>(Source-Specific Multicast), permitindo
+                que o host especifique não apenas o grupo multicast,
+                mais também <span class="destaque">o IP exato da fonte</span> de onde aceita receber
+                o tráfego.
+            </li>
+            <li>
+                <span class="destaque">IGMP Snooping em Switchers</span>: Em redes locais com switches
+                gerenciáveis, o recurso de IGMP Snooping permite que o
+                switch "espione" as mensagens IGMP entre hosts e roteadores
+                para encaminhar quadros multicast <span class="destaque">apenas às portas com 
+                assinantes reais</span> evitando inundar toda a LAN.
+            </li>
+            <li>
+                <span class="destaque">Roteamento Multcast entre Redes(PIM)</span>: O IGMP atua <span class="destaque">entre
+                host e o roteador local</span>. Para levar o fluxo de uma rede
+                até outra pela infraestrutura de roteamento, os roteadores
+                usam protocolos de roteamento multicast, como o <span class="destaque">PIM</span>
+                (Protocol indepent Multicast).
+            </li>
+            <li>
+                <span class="destaque">No IPv6</span>: Em vez do IGMP, o IPv6 utiliza o <span class="destaque">MLD</span>(Multicast Listener 
+                Discovery), integrado ao <span class="destaque">ICMPv6</span>.
+            </li>
+        </ul> 
+        
+        <h4> Aplicações Típicas e Limitações </h4>
+
+        <ul>
+            <li>
+                <span class="destaque">Onde aparece</span>: Distribuição de <span class="destaque">IPTV</span>, transmissões
+                de vídeo e áudio em redes corporativas ou de 
+                operadoras, cotações/dados financeiros em tempo
+                real e protocolos de descoberta ou redundância 
+                em redes locais.
+            </li>
+            <li>
+                <span class="destaque">Restrições na Internet pública</span>: Embora o multicast
+                seja muito eficiente em redes privadas, campus
+                e redes de operadoras, ele <span class="destaque">não é habilitado de
+                forma ampla na internet pública</span> por questões de
+                reoteamento, cobrança, controlede tráfego e
+                segurança - onde o streaming moderno costuma
+                usar <span class="destaque">HTTP/HTTPS</span>< adaptativo sobre <span class="destaque">TCP</span> ou 
+                <span class="destaque">QUIC/UDP</span>.
+            </li>
+        </ul>
+
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
+    /************************************************************************ */
+
+    "ethernet": {
+        titulo: "Ethernet",
+        conteudo: `
+
+        <p>
+            A <span class="destaque">Ethernet</span>(padronizada princinpalmente
+            pela família <span class="destaque">IEEE 802.3</span>) é a tecnologia dominante para redes locais
+            cabeadas(<span class="destaque">LAN</span>). No modelo OSI, ela atua na <span class="destaque">Camada 2(Enlace de Dados)
+            e na Camada 1(Física)</span>; no modelo TCP/IP, corresponde à <span class="destaque">Camada de 
+            Acesso à Rede</span>.
+        </p>
+
+        <p>
+           Enquanto o protocolo <span class="destaque">IP</span>(Camada de Rede) define o caminho lógico
+           entre redes usando endereços IP, a Ethernet cuida da entrega
+           de <span class="destaque">quadros (frames)</span> entre interfaces conectadas diretamente
+           ao mesmo segmento ou comutadas por um <span class="destaque">switch</span> na rede local,
+           usando <span class="destaque">endereços MAC</span>(Media Access Control).
+        </p>
+
+        <img src="img/ethernet.png" class="img-ethernet" />
+
+        <h4> Como a <span class="destaque">Ethernet</span> Funciona? </h4>
+
+        <p>
+            <span class="destaque">1. Endereçamento MAC(48bits)</span>
+        </p>
+
+        <p>
+            Cada interface de rede Ethernet(NIC) possui um endereço
+            físico de <span class="destaque">48 bits</span>(6 bytes), geralmente representado
+            em hexadecimal separado por dois-pontos ou hífens - por
+            exemplo, <span class="destaque">3C:52:82:19:A4:0B</span>
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">OUI(Organizationally Unique Identifier - 24 primeiros bits)</span>:
+                Identifica o fabricante da interface de rede.
+            </li>
+            <li>
+                <span class="destaque">Identificador da interface(24 últimos bits)</span>: Identifica
+                a interface específica, dentro daquele fabricante.
+            </li>
+        </ul>
+
+        <p>
+            Na rede local, o protocolo <span class="destaque">ARP</span>(Adress Resolution Protocol) faz
+            a ponte entre o IP de destino e o endereço MAC correspondente
+            nequela sub-rede para que o quadro Ethernet possa ser endereçado.
+        </p>
+
+        <h4> Estrutura do Quadro(Frame) <span class="destaque">Ethernet</span> </h4>
+
+        <p>
+            A unidade de dados da Camada 2 na Ethernet é o <span class="destaque">quadro</span>.
+            Na estrutura clássica Ethernet II (muito usada em redes
+            TCP/IP), os campos principais são:
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Preambre(8 bytes, incluindo SFD)</span>: Sincroniza o relógio
+                do receptor antes do início efetivo do quadro.
+            </li>
+            <li>
+                <span class="destaque">Destination Address(6 bytes)</span>: Endereço MAC de destino
+                (pode ser unicast, multicast ou broadcast, como 
+                FF:FF:FF:FF:FF:FF).
+            </li>
+            <li>
+                <span class="destaque">Source Address(6 bytes)</span>: Endereço MAC de origem.
+            </li>
+            <li>
+                <span class="destaque">Type / EtherType(2 bytes)</span>: Indica qual protocolo da
+                camada superior está encapsulado no quadro - por 
+                exemplo, 0x0800 para IPv4, 0x86DD para IPv6 ou 
+                0x0806 para ARP.
+            </li>
+            <li>
+                <span class="destaque">Data / Payload (46 a 1500 bytes)</span>: Carrega os dados da 
+                Camada superior(como o pacote IP). Quando o payload tem
+                menos de 46 bytes, ocorre preenchimento(padding) para
+                respeitar o tamanho mínimo do quadro.
+            </li>
+            <li>
+                <span class="destaque">FCS(Frame Check Sequence - 4 bytes)</span>: Valor de verificação
+                CRC(Cyclic Redundancy Check) Calculado no envio e 
+                conferido na chegada; se houver erro de bit, o quadro
+                é descartado.
+            </li>
+        </ul> 
+        
+        <h4> Domínio de Colição, Full-Duplex e Switches </h4>
+
+        <p>
+            Historicamente, redes Ethernet compartilhadas em half-
+            duplex usavam o método <span class="destaque">CSMA/CD</span>(Carrier Sense Multiple
+            Access With Collision Detection) para lidar com 
+            colisões quando dois dispositivos transmitiam ao 
+            mesmo tempo.
+        </p>
+
+        <p>
+            Hoje, com switches e enlaces <span class="destaque">full-duplex</span>(envio e 
+            recebimento simultâneos em pares/canais dedicados):
+        </p>
+
+        <ul>
+            <li>
+                Cada porta de um switch conectado a um host forma
+                o seu próprio <span class="destaque">domínio de colisão</span>, eliminando coli-
+                sões em enlaces full-duplex.
+            </li>
+            <li>
+                O switch aprende quais endereços MAC estão em cada
+                porta consultando o endereço <span class="destaque">MAC de origem</span> dos 
+                quadros recebidos e encaminha quadros unicast apenas
+                para a porta correta, em vez de enviá-los a todos
+                os dispositivos.
+            </li>
+        </ul>
+
+        <h4> Meios Físicos, Velocidades e Padrões Comuns </h4>
+
+        <p>
+            A Ethernet não depende de um único tipo de cabo:
+            ela opera sobre <span class="destaque">par trançados de cobre</span>(com conectores
+            RJ45/8P8C) e <span class="destaque">fibra ópticas</span>, com evolução contínua
+            de velocidade:
+        </p>
+
+        <table>
+            <tr>
+                <td> Padrão / Designação </td>
+                <td> Meio Físico Típico </td>
+                <td> Velocidade Máxima </td>
+                <td> Observações Práticas </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">Fast Ethernet</span>(100BASE-TX) </td>
+                <td> Par trançado(Cat5 / Cat5e+) </td>
+                <td> 100 Mbps </td>
+                <td> Padrão legado amplamente substituído em redes novas </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">Gigabit Ethernet</span>(1000BASE-T) </td>
+                <td> Par trançado(Cat5e / Cat6+) </td>
+                <td> 1 Gbps(1000 Mbps) </td>
+                <td> Padrão base atual LANs domésticas e corporativas </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">10 Gigabit Ethernet</span>(10GBASE-T /SR/LR) </td>
+                <td> Cat6A / Fibra óptica </td>
+                <td> 10 Gbps </td>
+                <td> Comum em uplinks de switches, servidores e datacenters </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">25G / 40G / 100G+ Ethernet</span> </td>
+                <td> Fibra óptica / DAC </td>
+                <td> 25 a 400+ Gbps </td>
+                <td> Voltado a datacenters, spines e infraestruturas de alta demanda </td>
+            </tr>
+        </table>
+
+        <p>
+            Além da transmissão de dados, a Ethernet tabém suporta recursos
+            essenciais de infraestrutura local, como <span class="destaque">VLANs</span>(Virtual LANs, 
+            tagueamento <span class="destaque">IEEE 802.1Q</span> para segmentar redes lógicas sobre
+            a mesma infraestrutura física) e <span class="destaque">PoE</span>(Power over Ethernet, 
+            fornecimento de energia elétrica pelo cabo de rede para 
+            câmeras IP, access point e telefones).
+        </p>
+
+        <h4> <span class="destaque">Ethernet</span> na Prática </h4>
+
+        <ul>
+            <li>
+                <span class="destaque">Função central</span>: Conectar hosts, roteadores, servidores
+                e access points dentro de uma <span class="destaque">LAN</span> com baixa latência, alta
+                previsibilidade e custo relativamente baixa.
+            </li>
+            <li>
+                <span class="destaque">Complemento ao Wi-Fi</span>: Enquanto o <span class="destaque">Wi-Fi(IEEE 802.11)</span> orefece
+                mobilidade sem fio na borda da rede, a <span class="destaque">Ethernet</span> costuma
+                formar o núcleo cabeado estável que interliga switches,
+                servidores, roteadores e os próprios pontos de acesso.
+            </li>
+        </ul>
+
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
+    /************************************************************************ */
+
+    "ppp": {
+        titulo: "PPP",
+        conteudo: `
+
+        <p>
+            O <span class="destaque"> PPP </span>(Point-to-Point ou Protocolo Ponto a
+            Ponto) é um protocolo da <span class="destaque">Camada de Enlace de Dados</span>(Camada 2 do OSI /
+            Camada de Acesso à Rede do TCP/IP) usado para estabelecer, configurar,
+            autenticar e encerrar conexões diretas entre <span class="destaque">dois nós</span>(ponto a ponto). 
+        </p>
+
+        <p>
+           Enquanto a <span class="destaque">Ethernet</span> é voltada a redes locais multiacesso com endere-
+           ços <span class="destaque">MAC</span> e comutação por switches, o PPP nasceu para enlaces diretos -
+           como conexões seriais, linhas dedicadas, enlaces telefônicos antigos
+           e, principalmente na prática moderna, conexãoes de banda larga via
+           <span class="destaque">PPPoE</span>(PPP over Ethernet)
+        </p>
+
+
+        <h4> Como o <span class="destaque">PPP</span> Funciona? </h4>
+
+        <p>
+            Diferente de protocolos de enlace mais simples, o PPP não 
+            apenas encapsula quadros: ele conta com uma máquina
+            de estados para negociar parâmetros e suportar múltiplos
+            protocolos da camada de rede(como <span class="destaque">IPv4, IPv6 e IPX</span>).
+        </p>
+
+        <p>
+            Seus componentes centrais são:
+        </p>
+
+        <ol>
+            <li>
+                <span class="destaque">LCP(Link Control Protocol)</span>: Estabelece, configura, testa e
+                encerra o enlace ponto a ponto. Negocia opções como 
+                tamanho máximo de quadro(MRU), autenticação e detecção
+                de loops.
+            </li>
+            <li>
+                <span class="destaque">Autenticação(Opcional, via LCP)</span>: Permite verificar a identidade
+                do cliente antes de liberar o tráfego de rede, usando mecanismos
+                como <span class="destaque">PAP</span>(Password Authentication Protocol, envio simples de
+                usuário/senha) ou <span class="destaque">CHAP</span>(Challenge-Handshake Autentication
+                Protocol, troca de desafio criptográfico mais segura 
+                sem enviar a senha em texto plano).
+            </li>
+            <li>
+                <span class="destaque">NCPs(Network Control Protocols)</span>: Configura e ativam os
+                protocolos da camada de rede sobre o enlace já estabelecido
+                por exemplo, o <span class="destaque">IPCP</span>(IP Control Protocol) para negociar
+                endereços IPv4 e o <span class="destaque">IPv6CP</span> para IPv6.
+            </li>
+        </ol>
+
+
+        <h4> PPPoE(PPP over Ethernet) na Prática </h4>
+
+        <p>
+            Hoje você raramente vê PPP puro em cabos sereias,
+            mas o encontra o tempo todo como <span class="destaque">PPPoE</span> em provedores
+            de internet(banda larga fixa, fibra óptica e xDSL):
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Por que usar PPP sobre Ethernet</span>? A Ethernet não 
+                possui um mecanismo nativo de autenticação de assinante
+                com usuário/senha e controle de sessão como o PPP oferece.
+                o <span class="destaque">PPPoE</span> encapsula quadros PPP dentro de quadros Ethernet.
+            </li>
+            <li>
+                <span class="destaque">Como aparece no roteador</span>: Quando um provedor entrega um link
+                em modo bridge ou exige configuração de conexão no seu 
+                roteador, você preenche os campos de <span class="destaque">usuário e senha
+                PPPoE</span>(e às vezes service name ou <span class="destaque">MTU</span> ajustado, geralmente
+                1492 bytes no PPPoE devido ao overheaed do cabeçalho
+                adicional).
+            </li>
+        </ul> 
+        
+        <h4> PPP vs Ethernet em Resumo </h4>
+
+        <table>
+            <tr>
+                <td> Característica </td>
+                <td> PPP </td>
+                <td> Ethernet(IEEE 802.3) </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">Tipo de enlace</span> </td>
+                <td> Ponto a ponto(2 extremidade diretas) </td>
+                <td> LAN compartilhada / comutada por switches </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">Endereçamento de Camada 2</span> </td>
+                <td> Não usa endereços MAC de 48 bits </td>
+                <td> Usa endereços MAC de origem e destino </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">Autenticação nativa</span> </td>
+                <td> Sim(via LCP, como PAP e CHAP) </td>
+                <td> Não(controle de acesso constuma usar 802.1x / port security) </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">Múltiplos protocolos de rede</span> </td>
+                <td> Sim, via NCPs(IPv4, IPv6 etc) </td>
+                <td> Sim, via campo EtherType(0x0800, 0x86DD etc.) </td>
+            </tr>
+            <tr>
+                <td> <span class="destaque">Uso típico atual</span> </td>
+                <td> PPPoE em provedores de internet e túneis </td>
+                <td> Cabeamento estruturado de LANs, switches e datacenters </td>
+            </tr>
+        </table>
+
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
+
+
 
 }

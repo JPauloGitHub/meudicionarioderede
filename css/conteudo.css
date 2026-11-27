@@ -74,7 +74,8 @@ main section#corpo-conteudo {
     background-color: rgba(0,0,0,0);
 }
 
-main section#corpo-conteudo img.img-tcp, img.img-ipv4, img.img-ipv6 {
+main section#corpo-conteudo img.img-tcp, img.img-ipv4, img.img-ipv6, img.img-icmp, img.img-igmp,
+img.img-ethernet {
     max-width: 90%;
     height: auto;
     display: block;
