@@ -75,7 +75,7 @@ main section#corpo-conteudo {
 }
 
 main section#corpo-conteudo img.img-tcp, img.img-ipv4, img.img-ipv6, img.img-icmp, img.img-igmp,
-img.img-ethernet {
+img.img-ethernet, img.img-ip {
     max-width: 90%;
     height: auto;
     display: block;

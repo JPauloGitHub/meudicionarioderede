@@ -87,11 +87,11 @@ const topicosRede = {
         titulo: "Endereçamento e Sub-rede",
         conteudo: `
 
-            <a href=""><span> ENDEREÇO IP </span></a>
-            <a href=""><span> MÁSCARA DE REDE </span></a>
-            <a href=""><span> CIDR </span></a>
-            <a href=""><span> SUBNETTING </span></a>
-            <a href=""><span> VLSM </span></a>
+            <a href="conteudo.html?id=ip"><span> ENDEREÇO IP </span></a>
+            <a href="conteudo.html?id=masc-rede"><span> MÁSCARA DE REDE </span></a>
+            <a href="conteudo.html?id=cidr"><span> CIDR </span></a>
+            <a href="conteudo.html?id=subnetting"><span> SUBNETTING </span></a>
+            <a href="conteudo.html?id=vlsm"><span> VLSM </span></a>
 
             <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
         

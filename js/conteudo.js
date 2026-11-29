@@ -3475,6 +3475,540 @@ const conteudoRede = {
     },
 
 
+    /************************************************************************ */
+
+    "arp": {
+        titulo: "ARP",
+        conteudo: `
+
+        <p>
+            O <span class="destaque"> ARP </span>(Address Resolution ou Protocolo de
+            Resolução de Endereços) é o protocolo que faz a ponte entre o <span class="destaque">endereçamento
+            lógico(IPv4)</span> e o <span class="destaque">endereçamento físico/de enlace(endereço MAC)</span> dentro
+            de uma mesma rede local.
+        </p>
+
+        <p>
+           Na prática, o protocolo IP decide <span class="destaque">para qual endereço IP</span> o pacote
+           deve ir, mais a <span class="destaque">Ethernet</span>(Camada de Enlace) precisa saber <span class="destaque">qual
+           endereço MAC</span> dee receber o quadro no segmento local. O ARP
+           resolve exatamente essa tradução na rede local.
+        </p>
+
+
+        <h4> Como o <span class="destaque">ARP</span> Funciona na Prática? </h4>
+
+        <p>
+            Suponha que dispositivo A(<span class="destaque">192.168.1.10</span>) queira enviar
+            um pacote para B(<span class="destaque">192.168.1.20</span>) na mesma sub-rede,
+            mas ainda não conhece o endereço MAC de B:
+        </p>
+
+        <ol>
+            <li>
+                <span class="destaque">Consulta à Tabela ARP(ARP Cache)</span>: Primeiro, A verifica
+                sua própria tabela ARP local para ver se já tem o par
+                IP -> MAC de 192.168.1.20 salvo recentemente.
+            </li>
+            <li>
+                <span class="destaque">ARP Request(Broadast)</span>: Se não encontrar, A envia
+                uma mensagem <span class="destaque">ARP Request</span> em broadcast(MAC de 
+                destino FF:FF:FF:FF:FF:FF) para todos os dispositivos
+                daquela LAN, perguntando: "Quem tem o IP 192.168.1.20?
+                Responda para 192.168.1.10 (MAC de A)".
+            </li>
+            <li>
+                <span class="destaque">ARP Reply(Unicast)</span>: Todos os hosts recebem e inspecionam
+                o pedido, mais apenas B reconhece o IP 192.168.1.20
+                Ele responde diretamente a A com um <span class="destaque">ARP Reply</span> em 
+                unicast informando seu endereço MAC.
+            </li>
+            <li>
+                <span class="destaque">Atualização do Cache</span>: A grava a associação 192.168.1.20 ->
+                MAC de B na sua tabela ARP por um tempo determinado
+                (timeout/entrada dinâmica) e começa a enviar
+                os quadros Ethernet.
+            </li>
+        </ol>
+
+        <h4> E Quando o Destino Está em Outra Rede? </h4>
+
+        <p>
+            Se o IP de destino <span class="destaque">não pertence à mesma sub-rede local</span>(
+            por exemplo, um site na internet), o dispositivo de origem
+            não faz ARP diretamente para o IP final do servidor remoto.
+            Em vez disso ele consulta sua rota padrão e faz <span class="destaque">ARP para 
+            o endereço IP do Default Gateway(roteador local)</span>, envia
+            o quadro com o MAC do roteador, e cada roteador no 
+            caminho repete o processo de resolução de enlace no 
+            seu próprio segmento até o destino.
+        </p>
+
+        <h4> Variações, Diagnóstico e Segurança do <span class="destaque">ARP</span> </h4>
+
+        <ul>
+            <li>
+                <span class="destaque">Gratuitous ARP(ARP Gratuito)</span>: Um host envia ARP anunciando
+                seu próprio par IP -> MAC sem ter sido perguntado.
+                É usado, por exemplo, para detectar <span class="destaque">conflitos de IP</span>
+                na rede ou atualiar caches após uma troca de interface/failover.
+            </li>
+            <li>
+                <span class="destaque">Diagnóstico em sistemas operacionais</span>: Você pode inspecionar
+                a tabela ARP local com o comando arp -a (no Windows, 
+                Linx ou macOS) para conferir os mapeamentos(IP/MAC
+                ativos na rede).
+            </li>
+            <li>
+                <span class="destaque">ARP Spoofing / ARP Poisoning</span>: Como o ARP clássico não 
+                exige autenticação criptográfica na rede local, um
+                invasor na mesma LAN pode enviar respostas ARP 
+                falsas dizendo que o MAC corresponde ao IP do gateway
+                (ou de otro host), desviando o tráfego para si(ataque
+                Man-in-the-Middle). Switches corporativos mitigam
+                isso com recursos como <span class="destaque">DAI</span> (Dynamic ARP Inspection) e
+                DHCP Snooping.
+            </li>
+            <li>
+                <span class="destaque">No IPv6</span>: O IPv6 não usa ARP; ele substitui essa
+                função pelo <span class="destaque">NDP</span>(Neighbor Discovery Protocol), 
+                operando sobre o <span class="destaque">ICMPv6</span> com mensagens Neighbor
+                Solicitation e Neighbor Advertisement.
+            </li>
+        </ul> 
+        
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
+    /************************************************************************ */
+
+    "arp": {
+        titulo: "ARP",
+        conteudo: `
+
+        <p>
+            O <span class="destaque"> ARP </span>(Address Resolution ou Protocolo de
+            Resolução de Endereços) é o protocolo que faz a ponte entre o <span class="destaque">endereçamento
+            lógico(IPv4)</span> e o <span class="destaque">endereçamento físico/de enlace(endereço MAC)</span> dentro
+            de uma mesma rede local.
+        </p>
+
+        <p>
+           Na prática, o protocolo IP decide <span class="destaque">para qual endereço IP</span> o pacote
+           deve ir, mais a <span class="destaque">Ethernet</span>(Camada de Enlace) precisa saber <span class="destaque">qual
+           endereço MAC</span> dee receber o quadro no segmento local. O ARP
+           resolve exatamente essa tradução na rede local.
+        </p>
+
+
+        <h4> Como o <span class="destaque">ARP</span> Funciona na Prática? </h4>
+
+        <p>
+            Suponha que dispositivo A(<span class="destaque">192.168.1.10</span>) queira enviar
+            um pacote para B(<span class="destaque">192.168.1.20</span>) na mesma sub-rede,
+            mas ainda não conhece o endereço MAC de B:
+        </p>
+
+        <ol>
+            <li>
+                <span class="destaque">Consulta à Tabela ARP(ARP Cache)</span>: Primeiro, A verifica
+                sua própria tabela ARP local para ver se já tem o par
+                IP -> MAC de 192.168.1.20 salvo recentemente.
+            </li>
+            <li>
+                <span class="destaque">ARP Request(Broadast)</span>: Se não encontrar, A envia
+                uma mensagem <span class="destaque">ARP Request</span> em broadcast(MAC de 
+                destino FF:FF:FF:FF:FF:FF) para todos os dispositivos
+                daquela LAN, perguntando: "Quem tem o IP 192.168.1.20?
+                Responda para 192.168.1.10 (MAC de A)".
+            </li>
+            <li>
+                <span class="destaque">ARP Reply(Unicast)</span>: Todos os hosts recebem e inspecionam
+                o pedido, mais apenas B reconhece o IP 192.168.1.20
+                Ele responde diretamente a A com um <span class="destaque">ARP Reply</span> em 
+                unicast informando seu endereço MAC.
+            </li>
+            <li>
+                <span class="destaque">Atualização do Cache</span>: A grava a associação 192.168.1.20 ->
+                MAC de B na sua tabela ARP por um tempo determinado
+                (timeout/entrada dinâmica) e começa a enviar
+                os quadros Ethernet.
+            </li>
+        </ol>
+
+        <h4> E Quando o Destino Está em Outra Rede? </h4>
+
+        <p>
+            Se o IP de destino <span class="destaque">não pertence à mesma sub-rede local</span>(
+            por exemplo, um site na internet), o dispositivo de origem
+            não faz ARP diretamente para o IP final do servidor remoto.
+            Em vez disso ele consulta sua rota padrão e faz <span class="destaque">ARP para 
+            o endereço IP do Default Gateway(roteador local)</span>, envia
+            o quadro com o MAC do roteador, e cada roteador no 
+            caminho repete o processo de resolução de enlace no 
+            seu próprio segmento até o destino.
+        </p>
+
+        <h4> Variações, Diagnóstico e Segurança do <span class="destaque">ARP</span> </h4>
+
+        <ul>
+            <li>
+                <span class="destaque">Gratuitous ARP(ARP Gratuito)</span>: Um host envia ARP anunciando
+                seu próprio par IP -> MAC sem ter sido perguntado.
+                É usado, por exemplo, para detectar <span class="destaque">conflitos de IP</span>
+                na rede ou atualiar caches após uma troca de interface/failover.
+            </li>
+            <li>
+                <span class="destaque">Diagnóstico em sistemas operacionais</span>: Você pode inspecionar
+                a tabela ARP local com o comando arp -a (no Windows, 
+                Linx ou macOS) para conferir os mapeamentos(IP/MAC
+                ativos na rede).
+            </li>
+            <li>
+                <span class="destaque">ARP Spoofing / ARP Poisoning</span>: Como o ARP clássico não 
+                exige autenticação criptográfica na rede local, um
+                invasor na mesma LAN pode enviar respostas ARP 
+                falsas dizendo que o MAC corresponde ao IP do gateway
+                (ou de otro host), desviando o tráfego para si(ataque
+                Man-in-the-Middle). Switches corporativos mitigam
+                isso com recursos como <span class="destaque">DAI</span> (Dynamic ARP Inspection) e
+                DHCP Snooping.
+            </li>
+            <li>
+                <span class="destaque">No IPv6</span>: O IPv6 não usa ARP; ele substitui essa
+                função pelo <span class="destaque">NDP</span>(Neighbor Discovery Protocol), 
+                operando sobre o <span class="destaque">ICMPv6</span> com mensagens Neighbor
+                Solicitation e Neighbor Advertisement.
+            </li>
+        </ul> 
+        
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
+    "ip": {
+        titulo: "IP",
+        conteudo: `
+
+        <p>
+            <span class="destaque">O endereço IP</span>(Internet Protocol address) é o identificador lógico
+            atribuído a cada interface de rede (computador, smartphone, 
+            servidor, roteador, impressora) conectada a uma rede que utiliza
+            o protocolo IP.
+        </p>
+
+        <p>
+           Enquanto o <span class="destaque">endereço MAC</span> identifica fisicamente a placa/interface na
+           rede local(Camada 2), o <span class="destaque">endereço IP</span> funciona como o "endereço postal
+           lógico" na <span class="destaque">Camada de Rede</span>(Camada 3 do OSI / Camada de Internet do
+           TCP/IP), permitindo que os roteadores saibam em qual rede e <span class="destaque">em 
+           qual host</span> um pacote deve ser entregue mesmo atravessando várias
+           redes intermediárias.
+        </p>
+
+        <img src="img/ip.png" class="img-ip" />
+
+
+        <h4> Como um Endereço <span class="destaque">IP</span> é Estruturado? </h4>
+
+        <p>
+            Na prática, um endereço IP se divide em duas partes
+            fundamentais:
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Parte de Rede(Network Prefix)</span>: Identifica qual sub-rede
+                específica o dispositivo pertence. Todos os host da mesma
+                sub-rede compartilham esse mesmo prefixo.
+            </li>
+            <li>
+                <span class="destaque">Parte de Host(Host Identifier)</span>: Identifica unicamente o
+                dispositivo dentro daquela sub-rede específica.
+            </li>
+        </ul>
+
+        <p>
+            A fronteira entre a parte de rede e a parte de host é
+            definida pela <span class="destaque">máscara de sub-rede</span> ou pela notação <span class="destaque">CIDR</span>
+            (Classless Inter-Domain Routing), escrita com uma barra
+            seguida da quantidade de bits de rede - por exemplo,
+            192.168.1.15/24 indica que os <span class="destaque">24 primeiros bits</span>
+            definem a rede e os <span class="destaque">8 bits restantes</span> identificam os hosts.
+        </p>
+
+        <h4> Tipos de Endereços IP e Escopos </h4>
+
+        <p>
+            Ao trabalhar com endereços IP, é essencial diferenciar
+            o escopo e a finalidade de cada endereço.
+        </p>
+
+        <ol>
+            <li>
+                <span class="destaque">IP Público vs IP Privado</span>
+                <ul>
+                    <li>
+                        <span class="destaque">IP Público</span>: Endereço roteável na Internet global, atribuído
+                        por provedores de internet(ISPs) ou organizações registradas.
+                        É único no escopo público para que servidores e clientes
+                        se  alcancem pela internet.
+                    </li>
+                    <li>
+                        <span class="destaque">IP Privado</span>: Endereço usado dentro de redes locais(residencias,
+                        corporativas, filiais) e não roteado diretamente na internet.
+                        No IPv4, as faixas privadas padrão são 10.0.0.0/8,
+                        172.16.0.0/12 e 192.168.0.0/16. Para acessar a Internet a 
+                        a partir de IPs privados, os roteadores utilizam <span class="destaque">NAT</span>(
+                        Network Address Translation) ou <span class="destaque">CGNAT</span>.
+                    </li>
+                </ul>
+            </li>
+            <li>    
+                <span class="destaque">Endereços Especiais e Reservados</span>
+                <ul>
+                    <li>
+                        <span class="destaque">Loopback(127.0.0.1 no IPv4 / ::1 no IPv6)</span>: Aponta para o
+                        próprio dispositivo local. usado para teste de pilha
+                        TCP/IP e serviços rodando na própria máquina(localhost).
+                    </li>
+                    <li>
+                        <span class="destaque">APIPA(169.254.0.0/16 no IPv4)</span>: Endereço link-local que
+                        o sistema operacional configura automaticamente quando
+                        falha ao obter um IP via <span class="destaque">DHCP</span>, indica que o dispositivo
+                        não conseguir conversar com um servidor DHCP na rede.
+                    </li>
+                    <li>
+                        <span class="destaque">Endereço de Rede e Endereço de Broadcast(em sub-redes IPv4
+                        clássicas)</span>: O menor endereço da sub-rede identifica a
+                        própria rede(não atribuível a hosts), e o maior endereço
+                        da sub-rede é o broadcast(envia para todos os hosts 
+                        daquela sub-rede).
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <span class="destaque">Unicast, Multicast e Broadcast</span>
+                <ul>
+                    <li>
+                        <span class="destaque">Unicast</span>: Envio de um pacote para um único destino
+                        específico.
+                    </li>
+                    <li>
+                        <span class="destaque">Multicast</span>: Envio de um fluxo para um grupo de hosts
+                        interessados(como 224.0.0.0/4 no IPv4).
+                    </li>
+                    <li>
+                        <span class="destaque">Broadcast</span>: Envio para todos os dispositivos de um
+                        segmento de rede local(existe no IPv4; no IPv6 é 
+                        substituído por multcast).
+                    </li>
+                </ul>
+            </li>
+        </ol> 
+
+        <h4> Como um Dispositivo Recebe um Endereço <span class="destaque">IP</span>? </h4>
+
+        <p>
+            Existem duas formas principais de configurar o IP em uma interface:
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Dinâmica(via DHCP)</span>: O dispositivo solicita automaticamente
+                o IP, a máscara, o gateway padrão e os servidores DNS ao 
+                entrar na rede(ou recebe uma reserva fixa associada ao 
+                seu MAC no servidor DHCP).
+            </li>
+            <li>
+                <span class="destaque">Estática(Manual)</span>: O administrador define manualmente o IP,
+                a máscara, o gateway e o DNS na interface - prática comum
+                em servidores, switches gerenciáveis, impressoras de 
+                rede e equipamentos de infraestrutura que precisam
+                manter um endereço previsível.
+            </li>
+        </ul>
+        
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
+    /***************************************************************************************** */
+
+    "masc-rede": {
+        titulo: "Máscara de Rede",
+        conteudo: `
+
+        <p>
+            <span class="destaque">A máscara de rede</span>(subnet mask) é um número de <span class="destaque">32 bits</span>(no IPv4) 
+            usado junto com o <span class="destaque">endereço IP</span> para separar a <span class="destaque">porção de rede</span>
+            da <span class="destaque">porção de host</span>.
+        </p>
+
+        <p>
+           Sem a máscara de rede, um dispositivo não saberia se outro IP
+           está na <span class="destaque">mesma sub-rede local</span>(alcançável direntamente via <span class="destaque">ARP
+           e Ethernet</span> no mesmo broadcast domain) ou em <span class="destaque">outra rede</span> (exigindo
+           envio para o <span class="destaque">Default Gateway</span> / roteador).
+        </p>
+
+        <img src="img/ipv4.png" class="img-ipv4" />
+
+
+        <h4> Como a Máscara Funciona: Bits 1 e Bits 0 </h4>
+
+        <p>
+            Assim como o endereço IPv4, a máscara de rede tem
+            32 bits em quatro octetos(em notação decimal pontual,
+            como 255.255.255.0):
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Bits 1(contíguos da esquerda para a direita)</span>: Marcam 
+                a parte de rede(Network Prefix). Cada octeto totalmente
+                em 1 (11111111 em binário) vale 255 em decimal.
+            </li>
+            <li>
+                <span class="destaque">Bits 0 (à direita)</span>: Marcam a parte de host(Host identifier).
+                Cada octeto totalmente em 0 (00000000 em binário) vale 
+                0 em decimal
+            </li>
+        </ul>
+
+        <p>
+            Na notação <span class="destaque">CIDR</span>, em vez de escrever 255.255.255.0, escrevemos
+            /24 - indicando que há <span class="destaque">24 bits</span> 1 na máscara e 32 - 24 = 8 bits
+            0 para hosts.
+        </p>
+
+        <h4> Como Descobrir o Endereço de Rede(Operação AND Binária) </h4>
+
+        <p>
+            Para saber a qual sub-rede um IP pertence, o dispositivo
+            faz uma operação <span class="destaque">AND bit a bit</span> entre o <span class="destaque">endereço IP</span> e a
+            <span class="destaque">máscara de rede</span>(1 AND 1 = 1; qualquer outra combinação
+            resulta em 0):
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">IP</span>: 192.168.10.45 (11000000.10101000.00001010.00101101)
+            </li>
+            <li>    
+                <span class="destaque">Máscara</span>(/24): 255.255.255.0 (11111111.11111111.11111111.00000000)
+            </li>
+            <li>
+                <span class="destaque">Endereço de Rede</span>: 192.168.10.0 (11000000.10101000.00001010.00000000)
+            </li>
+        </ul> 
+
+        <p>
+            Se o destino tiver o IP 192.168.10.80/24, o resultado da 
+            operação AND também é 192.168.10.0 - portanto, ambos estão
+            na <span class="destaque">mesma sub-rede</span> e podem se comunicar localmente sem
+            passar por um roteador. Se o destino for 192.168.11.10/24,
+            a rede de destino é 192.168.11.0, então o pacote vai para
+            o <span class="destaque">gateway padrão</span>.
+        </p>
+
+        <h4> Cálculo de Hosts e Sub-redes </h4>
+
+        <p>
+            Se uma sub-rede tem h bits reservados para a porção
+            de host(32 - prefixo CIDR), o total de endereços no
+            bloco é <span class="destaque">2^h</span>. Em sub-rede IPv4 tradicional de <span class="destaque">LAN</span>:
+        </p>
+
+        <ul>
+            <li>
+                O <span class="destaque">primeiro endereço</span>(todos os bits de host em 0) é
+                o <span class="destaque">endereço de rede</span>.
+            </li>
+            <li>
+                O <span class="destaque">último endereço</span>(todos os bits de hosts em 1) é o 
+                <span class="destaque">endereço de broadcast</span>.
+            </li>
+            <li>
+                Os <span class="destaque">endereços utilizáveis para hosts</span> são <span class="destaque">2^h - 2</span>(exceto
+                em casos especiais como /31 em enlaces ponto a ponto
+                ou /32 para um único host).
+            </li>
+        </ul>
+
+        <table>
+            <tr>
+                <td> <span class="destaque">Notação CIDR</span> </td>
+                <td> <span class="destaque">Máscara de Rede</span> </td>
+                <td> <span class="destaque">Bits de host</span> </td>
+                <td> <span class="destaque">Total de IPs(2^h)</span> </td>
+                <td> <span class="destaque">IPs Úteis para Hosts(2^h - 2)</span> </td>
+            </tr>
+            <tr>
+                <td> /24 </td>
+                <td> 255.255.255.0 </td>
+                <td> 8 bits </td>
+                <td> 256 </td>
+                <td> 254 </td>
+            </tr>
+            <tr>
+                <td> /25 </td>
+                <td> 255.255.255.128 </td>
+                <td> 7 bits </td>
+                <td> 128 </td>
+                <td> 126 </td>
+            </tr>
+            <tr>
+                <td> /26 </td>
+                <td> 255.255.255.192 </td>
+                <td> 6 bits </td>
+                <td> 64 </td>
+                <td> 62 </td>
+            </tr>
+            <tr>
+                <td> /27 </td>
+                <td> 255.255.255.224 </td>
+                <td> 5 bits </td>
+                <td> 32 </td>
+                <td> 30 </td>
+            </tr>
+            <tr>
+                <td> /28 </td>
+                <td> 255.255.255.240 </td>
+                <td> 4 bits </td>
+                <td> 16 </td>
+                <td> 14 </td>
+            </tr>
+            <tr>
+                <td> /230 </td>
+                <td> 255.255.255.252 </td>
+                <td> 2 bits </td>
+                <td> 4 </td>
+                <td> 2 </td>
+            </tr>
+        </table>
+
+        <h4> Máscara de Rede vs Prefixo no <span class="destaque">IPv6</span> </h4>
+
+        <p>
+            No <span class="destaque">IPv6</span>, não se usa máscara de rede em decimal
+            pontuado como 255.255.255.,0 A divisão entre
+            o <span class="destaque">prefixo de rede</span> e o <span class="destaque">Interface ID</span>(128 bits no total)
+            é representada diretamente pelo comprimento do prefixo
+            após a barra - por exemplo, 2001:db8:10::/24 indica
+            um prefixo de rede de <span class="destaque">64 bits e 64 bits</span> restante
+            para identificação da interface na sub-rede. 
+        </p>
+        
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
+
 
 
 
