@@ -4009,6 +4009,183 @@ const conteudoRede = {
     },
 
 
+    /***************************************************************************************** */
+
+    "cidr": {
+        titulo: "CIDR",
+        conteudo: `
+
+        <p>
+            o <span class="destaque">CIDR</span> (Classless Inter-Domain Routing ou Roteamento Entre
+            Domínios Sem Classes) é o método moderno de alocação de
+            endereços IP e roteamento de substituiu o antigo sistema
+            <span class="destaque">classful</span>(Classes A, B e C) no início da década de 1990.
+        </p>
+
+        <p>
+            Enquanto o modelo antigo forçava blocos rígidos de 
+            endereços - desperdiçando IPs ou exigindo vários
+            blocos para redes médias - o <span class="destaque">CIDR</span> permite definir
+            <span class="destaque">prefixos de rede de tamanho flexível</span> usando a notação
+            com barra(/n), como 192.168.1.0/24 ou 10.20.0.0/22
+        </p>
+
+        <img src="img/cidr.png" class="img-cidr" />
+
+
+        <h4> Porque o <span class="destaque">CIDR</span> Surgiu? </h4>
+
+        <p>
+            No modelo antigo por classes:
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Classe A(/8)</span>: 16,7 milhões de hosts - grande demais
+                para a marioria das organizações.
+            </li>
+            <li>
+                <span class="destaque">Classe B(/16)</span>: 65.534 hosts - desperdiçava milhares
+                de IPs em redes com algumas centenas de máquinas.
+            </li>
+            <li>
+                <span class="destaque">Class C(/24)</span>: 254 hosts - pequeno demais quando uma rede
+                precisava de 500 ou 1000 IPs.
+            </li>
+        </ul>
+
+        <p>
+            O <span class="destaque">CIDR</span> eliminou essas rigidez que a fronteira entre a 
+            <span class="destaque">porção de rede</span> e a <span class="destaque">porção de host</span> fique em <span class="destaque">qualquer bit</span>
+            (e não apenas nos limites dos octetos 8, 16 ou 24).
+            Isso resolveu dois grandes problemas hitóricos da internt:
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Redução do desperdício de endereços IPv4</span>: blocos são
+                dimensionados mais próximos da necessidade real.
+            </li>
+            <li>    
+                <span class="destaque">Sumarização de rotas(Rout Aggregation)</span>: vários blocos
+                contíguos podem ser anunciados como uma única rota
+                maior nas tabelas de roteamento, reduzindo o tamanho
+                e a complexidade das tabelas dos roteadores
+            </li>
+        </ul> 
+
+        <h4> Como Ler a Notação <span class="destaque">CIDR(/n)</span> </h4>
+
+        <p>
+            Em um endereço em notação CIDR - por exemplo, 192.168.10.0/24
+            o número após a barra(/24) indica <span class="destaque">quantos bits(contados
+            da esquerda para a direita) compõem o prefixo de rede</span>.
+        </p>
+
+        <p>
+            Em um endereço IPv4 de <span class="destaque">32 bits</span>:
+        </p>
+
+        <ul>
+            <li>
+                Bits de rede = n
+            </li>
+            <li>
+                Bits de host = 32 - n
+            </li>
+            <li>
+                Quantidade total de endereços no bloco = 2^(32 - n)
+            </li>
+        </ul>
+
+        <p>
+            Quanto <span class="destaque">maior</span> o número após a barra(ex: /28), <span class="destaque">mais bits
+            de rede</span> existem e <span class="destaque">menor</span> é o bloco de hosts. Quanto
+            <span class="destaque">menor</span> o número após a barra(ex: /20), <span class="destaque">menos bits
+            de rede</span> existem e maior é o bloco de endereços.
+        </p>
+
+        <h4> Sumarização de Rotas<span class="destaque">(Supernetting)</span> e Subdivisão <span class="destaque">(Subnetting)</span> </h4>
+
+        <p>
+            O CIDR funciona nos dois sentidos do planejamento de rede:
+        </p>
+
+        <ul>
+            <li>
+                <span class="destaque">Subdivisão(Subnetting)</span>: quebra um bloco maior
+                em sub-redes menores aumentando o prefixo -
+                por exemplo, dividr um 192.168.1.0/24 (256 IPs) em duas 
+                redes /25 (192.168.1.0/25 e 192.168.1.128/25 com 128 IPs
+                cada).
+            </li>
+            <li>
+                <span class="destaque">Sumarização(Supernetting)</span>: agrupa blocos contíguos
+                em um prefixo menor - por exemplo, unir
+                192.168.0.0/24 e 192.168.1.0/24 em um único
+                bloco 192.168.0.0/23 (512 IPs).
+            </li>
+        </ul>
+
+        <h4> Exemplos Práticos de Blocos CIDR </h4>
+
+        <table>
+            <tr>
+                <td> <span class="destaque">Prefixo CIDR</span> </td>
+                <td> <span class="destaque">Máscara Equivalente</span> </td>
+                <td> <span class="destaque">Bits de Host</span> </td>
+                <td> <span class="destaque">Total de IPs no Bloco</span> </td>
+                <td> <span class="destaque">Faixa de Exemplo(a partir de .0</span> </td>
+            </tr>
+            <tr>
+                <td> /22 </td>
+                <td> 255.255.252.0 </td>
+                <td> 10 </td>
+                <td> 1.024 </td>
+                <td> 10.10.0.0 a 10.10.3.255 </td>
+            </tr>
+            <tr>
+                <td> /24 </td>
+                <td> 255.255.255.0 </td>
+                <td> 8 </td>
+                <td> 256 </td>
+                <td> 192.168.1.0 a 192.168.1.255 </td>
+            </tr>
+            <tr>
+                <td> /26 </td>
+                <td> 255.255.255.192 </td>
+                <td> 6 </td>
+                <td> 64 </td>
+                <td> 192.168.1.0 a 192.168.1.63 </td>
+            </tr>
+            <tr>
+                <td> /28 </td>
+                <td> 255.255.255.240 </td>
+                <td> 4 </td>
+                <td> 16 </td>
+                <td> 192.168.1.0 a 192.168.1.15 </td>
+            </tr>
+            <tr>
+                <td> /30 </td>
+                <td> 255.255.255.252 </td>
+                <td> 2 </td>
+                <td> 4 </td>
+                <td> 192.168.1.0 a 192.168.1.3 </td>
+            </tr>
+        </table>
+
+        <p>
+            (Em sub-redes <span class="destaque">IPv4</span> tradicionais de host, o primeiro
+            IP é o endereço de rede e o último é o endereço de
+            broadcast: no <span class="destaque">IPv6</span>, a notação /n também é padrão
+            para indicar o tamanho do prefixo de rede, como /64
+            para sub-redes de hosts).
+        </p>
+        
+        <a href="javascript:history.back()"><span class="voltar"> voltar </span></a>
+        `
+    },
+
 
 
 
